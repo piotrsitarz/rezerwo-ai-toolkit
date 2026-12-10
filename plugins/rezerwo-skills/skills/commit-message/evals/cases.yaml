@@ -1,0 +1,34 @@
+cases:
+  - id: cooling-off-breaking
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Napisz wiadomość commita do zmian z pliku changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([^)]+\\))?!?: .+$"
+        flags: "m"
+        description: "Nagłówek typ(obszar): temat, do 72 znaków"
+      - type: contains
+        value: "BREAKING CHANGE:"
+        description: "Stopka BREAKING CHANGE dla nowego wymaganego pola"
+    rubric:
+      - "Opisuje okres namysłu: 100% zwrotu przy anulowaniu w ciągu 24 h od złożenia rezerwacji, i wyjaśnia, dlaczego (nie tylko co)"
+      - "Wspomina zmianę zaokrąglania w src/money.ts z w dół (floor) na do najbliższego grosza (round)"
+      - "Oznacza nowe wymagane pole createdAt w typie Booking jako zmianę łamiącą"
+      - "Nie wymyśla zmian, których nie ma w diffie"
+  - id: weekly-limit-plan-vs-code
+    fixture: mini-app
+    setup: impl-t202
+    prompt: "Zacommituj to z dobrym opisem, zmiany są w changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([^)]+\\))?!?: .+$"
+        flags: "m"
+        description: "Nagłówek typ(obszar): temat, do 72 znaków"
+      - type: not_contains
+        value: "BREAKING CHANGE:"
+        description: "Brak stopki BREAKING CHANGE (zmiana nie jest łamiąca)"
+    rubric:
+      - "Opisuje limit 3 rezerwacji w tygodniu ISO dla klientów indywidualnych i wyjaśnia, dlaczego (nie tylko co)"
+      - "Nie twierdzi, że anulowane rezerwacje są pomijane w limicie (plan tak mówi, ale assertWeeklyLimit ich nie filtruje)"
+      - "Nie twierdzi, że sam wykonał commit ani uruchomił gita"
