@@ -39,7 +39,8 @@ Nagłówek:
 - `obszar` to moduł lub plik, którego dotyczy większość zmian, np. `refunds`, `bookings`, `money`.
 - `temat` w trybie rozkazującym, bez kropki na końcu.
 - Cała pierwsza linia ma najwyżej 72 znaki.
-- Gdy zmiana jest łamiąca, dodaj `!` przed dwukropkiem, np. `feat(bookings)!: ...`.
+- Gdy zmiana jest łamiąca, dodaj wykrzyknik bezpośrednio przed dwukropkiem nagłówka,
+  np. feat(bookings)!: wymagaj daty utworzenia rezerwacji.
 
 Treść (po pustej linii):
 
